@@ -1,0 +1,68 @@
+# ============================================
+# Docker Compose - Products API con MySQL
+# ============================================
+version: '3.8'
+
+services:
+  # ============================================
+  # Servicio de Base de Datos MySQL
+  # ============================================
+  mysql:
+    image: mysql:8.0
+    container_name: products-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: products_db
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - products-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ============================================
+  # Servicio de la Aplicación Spring Boot
+  # ============================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: products-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: products_db
+      DB_USER: root
+      DB_PASSWORD: root123
+    ports:
+      - "8080:8080"
+    networks:
+      - products-network
+
+# ============================================
+# Volúmenes persistentes
+# ============================================
+volumes:
+  mysql_data:
+    driver: local
+
+# ============================================
+# Red para comunicación entre contenedores
+# ============================================
+networks:
+  products-network:
+    driver: bridge

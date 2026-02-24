@@ -1,0 +1,227 @@
+{
+	"info": {
+		"_postman_id": "products-api-collection",
+		"name": "Products API - Docker",
+		"description": "API RESTful CRUD para gestión de productos y categorías.\nDesarrollada con Spring Boot y Arquitectura Hexagonal.\nDesplegada en contenedores Docker.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "GET - Listar todas las categorías",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories"]
+						},
+						"description": "Obtiene la lista completa de categorías"
+					}
+				},
+				{
+					"name": "GET - Obtener categoría por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/categories/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories", "1"]
+						},
+						"description": "Obtiene los detalles de una categoría específica"
+					}
+				},
+				{
+					"name": "POST - Crear categoría",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Nueva Categoría\",\n    \"description\": \"Descripción de la nueva categoría\",\n    \"active\": true,\n    \"displayOrder\": 10,\n    \"iconUrl\": \"https://example.com/icons/new.png\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories"]
+						},
+						"description": "Crea una nueva categoría en el sistema"
+					}
+				},
+				{
+					"name": "PUT - Actualizar categoría",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Categoría Actualizada\",\n    \"description\": \"Descripción actualizada\",\n    \"active\": true,\n    \"displayOrder\": 1,\n    \"iconUrl\": \"https://example.com/icons/updated.png\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/categories/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories", "1"]
+						},
+						"description": "Actualiza los datos de una categoría existente"
+					}
+				},
+				{
+					"name": "DELETE - Eliminar categoría",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/categories/6",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories", "6"]
+						},
+						"description": "Elimina una categoría del sistema"
+					}
+				}
+			],
+			"description": "Operaciones CRUD para categorías"
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "GET - Listar todos los productos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products"]
+						},
+						"description": "Obtiene la lista completa de productos"
+					}
+				},
+				{
+					"name": "GET - Obtener producto por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Obtiene los detalles de un producto específico"
+					}
+				},
+				{
+					"name": "GET - Productos por categoría",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/category/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "category", "1"]
+						},
+						"description": "Obtiene todos los productos de una categoría específica"
+					}
+				},
+				{
+					"name": "POST - Crear producto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Nuevo Producto\",\n    \"description\": \"Descripción del nuevo producto\",\n    \"price\": 299.99,\n    \"stock\": 50,\n    \"available\": true,\n    \"rating\": 4.5,\n    \"imageUrl\": \"https://example.com/images/new-product.jpg\",\n    \"releaseDate\": \"2024-02-01\",\n    \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products"]
+						},
+						"description": "Crea un nuevo producto en el sistema"
+					}
+				},
+				{
+					"name": "PUT - Actualizar producto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Producto Actualizado\",\n    \"description\": \"Descripción actualizada del producto\",\n    \"price\": 399.99,\n    \"stock\": 100,\n    \"available\": true,\n    \"rating\": 4.8,\n    \"imageUrl\": \"https://example.com/images/updated-product.jpg\",\n    \"releaseDate\": \"2024-02-15\",\n    \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Actualiza los datos de un producto existente"
+					}
+				},
+				{
+					"name": "DELETE - Eliminar producto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/17",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "17"]
+						},
+						"description": "Elimina un producto del sistema"
+					}
+				}
+			],
+			"description": "Operaciones CRUD para productos"
+		},
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "GET - Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "health"]
+						},
+						"description": "Verifica el estado de la aplicación"
+					}
+				}
+			],
+			"description": "Endpoints de monitoreo"
+		}
+	]
+}
